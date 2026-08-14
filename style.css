@@ -61,7 +61,7 @@ ul {
   height: 100vh;
   height: 100dvh;
   margin: 0 auto;
-  border-radius: 26px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--fundo-hero);
   display: flex;
@@ -576,7 +576,7 @@ ul {
 .pattern-footer {
   position: relative;
   width: 100%;
-  height: clamp(100px, 15vh, 160px);
+  height: clamp(80px, 11vh, 125px);
   background-color: #2b2d20; /* Verde oliva da referência */
   border-top: 1px solid rgba(242, 243, 240, 0.05);
   flex-shrink: 0;
