@@ -226,6 +226,36 @@ ul {
   inset: 0;
   z-index: 1;
   display: block;
+  overflow: hidden;
+}
+
+/* Flash diagonal que passa sobre a imagem */
+.hero-photo-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0.20) 50%,
+    rgba(255, 255, 255, 0.08) 60%,
+    transparent 80%
+  );
+  z-index: 2;
+  animation: photoFlash 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes photoFlash {
+  0%   { left: -120%; opacity: 0; }
+  10%  { opacity: 1; }
+  40%  { left: 160%; opacity: 1; }
+  41%  { opacity: 0; }
+  100% { left: 160%; opacity: 0; }
 }
 
 .hero-photo {
@@ -543,7 +573,7 @@ ul {
   }
 
   .pattern-footer::before {
-    background-size: 115% auto; /* Zoom do desktop */
+    background-size: 100% auto; /* Zoom do desktop ligeiramente reduzido */
     opacity: 0.28; /* Opacidade do desktop */
   }
 }
@@ -588,7 +618,7 @@ ul {
   position: absolute;
   inset: 0;
   background: url('assets/pattern.png') no-repeat center;
-  background-size: 280% auto; /* Zoom de mobile */
+  background-size: 200% auto;
   opacity: 0.18; /* Opacidade bem mais baixa e discreta no mobile */
   pointer-events: none;
 }
