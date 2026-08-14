@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Dr. Guilhermy Freitas — Médico | Saúde Mental. Cuidado, escuta e ciência para uma vida com mais equilíbrio." />
+  <title>Dr. Guilhermy Freitas | Saúde Mental</title>
+  <!-- Google Fonts: Montserrat + Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- ===================================================
+         HEADER
+    =================================================== -->
+    <header class="site-header" id="inicio">
+
+      <!-- Logo / Símbolo -->
+      <a href="#inicio" class="header-logo" aria-label="Dr. Guilhermy Freitas — Início">
+        <img src="assets/logo.png" alt="Logo GS" class="logo-img" />
+      </a>
+
+      <!-- Botão de agendamento no header -->
+      <a href="https://drguilhermyfreitas.agende.ai" target="_blank" rel="noopener noreferrer" class="btn-agendar-header" id="btn-agendar-header" aria-label="Agendar consulta">
+        AGENDAR CONSULTA
+      </a>
+
+      <!-- Botão hambúrguer (telas muito pequenas) -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false"
+        aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </header>
+
+
+    <!-- ===================================================
+         HERO
+    =================================================== -->
+    <main class="hero-section">
+
+      <picture class="hero-photo-wrap" aria-hidden="true">
+        <source srcset="assets/imagemDESKTOP.png" media="(min-width: 769px)" />
+        <img src="assets/guilhermy.png" alt="Dr. Guilhermy Freitas, médico de saúde mental" class="hero-photo" />
+      </picture>
+
+      <!-- Overlay de gradiente para legibilidade -->
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <!-- Coluna de conteúdo (esquerda) -->
+      <div class="hero-content">
+
+        <!-- Identificação profissional -->
+        <div class="hero-identity">
+          <h1 class="prof-name">Guilhermy<br />Freitas</h1>
+          <p class="prof-title">MÉDICO | SAÚDE MENTAL</p>
+          <div class="title-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Pergunta e subtexto -->
+        <div class="hero-text">
+          <h2 class="hero-question">Saúde mental com<br />propósito, escuta<br />e ciência.</h2>
+          <p class="hero-sub">
+            Pós-graduação em Psiquiatria pelo Hospital Israelita Albert Einstein – SP.
+          </p>
+        </div>
+
+        <!-- Botões de ação empilhados -->
+        <nav class="hero-buttons" aria-label="Ações rápidas">
+
+          <!-- Botão 1: Consulta Presencial (Destaque verde oliva) -->
+          <a href="https://wa.me/message/ZC3BZ7T3DDIGF1" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn--primary" id="btn-agendar-presencial" aria-label="Agendar Consulta Presencial">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>CONSULTA PRESENCIAL</span>
+          </a>
+
+          <!-- Botão 2: Consulta On-line -->
+          <a href="https://drguilhermyfreitas.agende.ai" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn--dark" id="btn-agendar-online" aria-label="Agendar Consulta On-line">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span>CONSULTA ON-LINE</span>
+          </a>
+
+          <!-- Botão 3: SOBRE MIM (Gera Modal) -->
+          <button class="hero-btn hero-btn--dark" id="btn-modal-sobre-trigger" aria-label="Sobre o médico">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>SOBRE MIM</span>
+          </button>
+
+          <!-- Botão 4: TRATAMENTOS (Gera Modal) -->
+          <button class="hero-btn hero-btn--dark" id="btn-modal-tratamentos-trigger" aria-label="Tratamentos médicos">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 1 7 7c0 3.87-2.64 5.94-3.77 9H8.77C7.64 14.94 5 12.87 5 9a7 7 0 0 1 7-7z"/>
+              <line x1="9" y1="21" x2="15" y2="21"/>
+              <line x1="9.5" y1="18" x2="14.5" y2="18"/>
+            </svg>
+            <span>TRATAMENTOS</span>
+          </button>
+
+          <!-- Botão 5: FALE COM A EQUIPE -->
+          <a href="https://wa.me/message/ZC3BZ7T3DDIGF1" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn--dark" id="btn-fale-equipe" aria-label="Fale com a equipe no WhatsApp">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>FALE COM A EQUIPE</span>
+          </a>
+
+        </nav>
+      </div><!-- .hero-content -->
+
+    </main><!-- .hero-section -->
+
+    <!-- Footer vazio com o pattern da marca -->
+    <div class="pattern-footer" aria-hidden="true"></div>
+
+  </div><!-- .page-wrapper -->
+
+
+  <!-- ===================================================
+       MODAIS INTERATIVOS
+  =================================================== -->
+
+  <!-- Modal Sobre Mim -->
+  <div id="modal-sobre" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-sobre-close" aria-label="Fechar modal">&times;</button>
+      <h3 class="modal-title">Sobre Mim</h3>
+      <div class="modal-body-content">
+        <p>Médico com atuação em Saúde Mental e Pós-graduação em Psiquiatria pelo Hospital Israelita Albert Einstein – SP.</p>
+        <p>Realizo consultas e acompanhamento médico de jovens, adultos e idosos, com avaliação diagnóstica e tratamento individualizado.</p>
+        <p>Um cuidado que vai além dos sintomas, unindo ciência, escuta ativa e acolhimento para promover equilíbrio, autonomia, bem-estar e qualidade de vida.</p>
+        <p class="modal-highlight">Agende sua consulta presencial ou on-line e dê o primeiro passo em direção ao cuidado com a sua saúde mental.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tratamentos -->
+  <div id="modal-tratamentos" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-tratamentos-close" aria-label="Fechar modal">&times;</button>
+      <h3 class="modal-title">Tratamentos</h3>
+      <div class="modal-body-content">
+        <p>Desenvolvo avaliações diagnósticas abrangentes e planos terapêuticos integrados para diversos transtornos da mente e do humor:</p>
+        <ul class="modal-list-bullets">
+          <li>Transtornos de Ansiedade (Ansiedade Generalizada, Síndrome do Pânico, Fobias)</li>
+          <li>Depressão, Distimia e Transtorno Bipolar</li>
+          <li>Burnout, Esgotamento Mental e Estresse Ocupacional</li>
+          <li>Acompanhamento de TDAH (Transtorno de Déficit de Atenção e Hiperatividade)</li>
+          <li>Insônia, Distúrbios do Ciclo Vigília-Sono</li>
+          <li>Ajuste e otimização psicofarmacológica segura</li>
+        </ul>
+        <p class="modal-highlight">O tratamento preza por uma abordagem integrativa, unindo a farmacologia quando necessária à psicoterapia e hábitos saudáveis.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

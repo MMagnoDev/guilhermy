@@ -1,0 +1,711 @@
+/* ============================================================
+   GUILHERME SOARES — PSIQUIATRA | Landing Page
+   style.css — v2 (refinamento pixel-match)
+   ============================================================ */
+
+/* ============================================================
+   1. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow: hidden;
+  height: 100%;
+}
+
+body {
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  background: #111209;
+  color: #F2F3F0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================================
+   2. CUSTOM PROPERTIES (PALETA OBRIGATÓRIA)
+   ============================================================ */
+:root {
+  --off-white:    #F2F3F0;
+  --bege-claro:   #DBDBCE;
+  --verde-oliva:  #83875F;
+  --verde-escuro: #393B2D;
+  --fundo-hero:   #1a1c12;
+
+  --font-serif: 'Outfit', sans-serif;
+  --font-sans:  'Montserrat', Helvetica, Arial, sans-serif;
+}
+
+/* ============================================================
+   3. PAGE WRAPPER
+   Emula o cartão arredondado da referência (visual de app/mobile)
+   ============================================================ */
+.page-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--fundo-hero);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 80px rgba(0, 0, 0, 0.7);
+}
+
+@media (min-width: 769px) {
+  .page-wrapper {
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+/* ============================================================
+   4. HEADER
+   ============================================================ */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  /* Padding proporcional: top/bottom pequeno, lateral moderada */
+  padding: clamp(10px, 2.8vw, 16px) clamp(14px, 4vw, 26px);
+}
+
+.logo-img {
+  width: clamp(26px, 5.5vw, 36px);
+  height: auto;
+  flex-shrink: 0;
+  /* Logo em bege-claro (era branco/creme na referência sobre fundo escuro) */
+  filter: brightness(0.75) sepia(0.15) saturate(0.8);
+  opacity: 0.9;
+}
+
+/* NAV */
+.main-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2.2vw, 20px);
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: clamp(6.5px, 1.55vw, 9.5px);
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  color: var(--bege-claro);
+  opacity: 0.82;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+/* Botão header: AGENDAR CONSULTA */
+.btn-agendar-header {
+  flex-shrink: 0;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: clamp(6px, 1.4vw, 8.5px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--off-white);
+  background: var(--verde-oliva);
+  padding: clamp(5px, 1.3vw, 8px) clamp(7px, 2vw, 13px);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-agendar-header:hover {
+  opacity: 0.85;
+}
+
+/* Hamburguer — só aparece em telas < 360px */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 19px;
+  height: 1.5px;
+  background: var(--bege-claro);
+  border-radius: 2px;
+}
+
+@media (max-width: 359px) {
+  .main-nav {
+    display: none;
+  }
+  .btn-agendar-header {
+    display: none;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .main-nav.open {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 28, 18, 0.97);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  .main-nav.open .nav-list {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  .main-nav.open .nav-link {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* ============================================================
+   5. HERO SECTION
+   ============================================================ */
+.hero-section {
+  position: relative;
+  width: 100%;
+  /* Cresce para preencher o espaço disponível */
+  flex: 1;
+  display: flex;
+  /* Conteúdo flutua ao longo da hero — verticalmente alinhado ao início */
+  align-items: stretch;
+}
+
+/* ---- FOTOGRAFIA (camada base) ---- */
+.hero-photo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /*
+    Na referência, o profissional está centralizado-direita.
+    - X: 65% faz o tronco/rosto ficar no lado direito
+    - Y: top para mostrar desde o topo (cabeça visível)
+  */
+  object-position: 65% top;
+  display: block;
+}
+
+/* ---- OVERLAY GRADIENTE ---- */
+/*
+  Referência: lado esquerdo muito escuro (para legibilidade dos textos),
+  lado direito mais aberto (mostra a fotografia), escurecimento no topo
+*/
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(
+      to right,
+      rgba(18, 20, 12, 0.94) 0%,
+      rgba(18, 20, 12, 0.80) 30%,
+      rgba(18, 20, 12, 0.40) 55%,
+      rgba(18, 20, 12, 0.04) 80%,
+      rgba(18, 20, 12, 0.00) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(18, 20, 12, 0.50) 0%,
+      rgba(18, 20, 12, 0.00) 18%,
+      rgba(34, 36, 26, 0.00) 65%,
+      rgba(34, 36, 26, 1.00) 100%
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  /* Espaço interno: topo afasta do header, lateral generosa, fundo próximo à faixa */
+  padding: clamp(68px, 17vw, 96px) clamp(18px, 5vw, 32px) clamp(45px, 10vw, 75px);
+  gap: clamp(12px, 3.2vw, 20px);
+  /* Limita a coluna de texto à esquerda, deixando a foto aparecer à direita */
+  width: 58%;
+  min-width: 200px;
+  /* Estica verticalmente */
+  align-self: stretch;
+  justify-content: flex-end;
+}
+
+/* ============================================================
+   5a. IDENTIDADE PROFISSIONAL
+   ============================================================ */
+.hero-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Nome: "Guilherme / Soares" — serifado grande */
+.prof-name {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 8.5vw, 54px);
+  font-weight: 300;
+  line-height: 0.98;
+  color: var(--off-white);
+  letter-spacing: -0.015em;
+}
+
+/* Cargo: "PSIQUIATRA" — sans-serif espaçado pequeno */
+.prof-title {
+  font-family: var(--font-sans);
+  font-size: clamp(7.5px, 1.9vw, 11px);
+  font-weight: 300;
+  letter-spacing: 0.30em;
+  color: var(--bege-claro);
+  text-transform: uppercase;
+  margin-top: 7px;
+}
+
+/* Linha decorativa verde oliva */
+.title-line {
+  width: clamp(26px, 7.5vw, 44px);
+  height: 1.5px;
+  background: var(--verde-oliva);
+  margin-top: 8px;
+}
+
+/* ============================================================
+   5b. BLOCO DE TEXTO PRINCIPAL
+   ============================================================ */
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* "Como posso te ajudar hoje?" — serifado grande leve */
+.hero-question {
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 6.2vw, 40px);
+  font-weight: 300;
+  line-height: 1.10;
+  color: var(--off-white);
+  letter-spacing: -0.01em;
+}
+
+/* "Cuidado, escuta e ciência..." — serifado menor, itálico */
+.hero-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(10.5px, 2.8vw, 15px);
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.58;
+  color: rgba(219, 219, 206, 0.88);
+}
+
+/* ============================================================
+   6. BOTÕES DO HERO (4 empilhados)
+   ============================================================ */
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* Sem gap — separados apenas pela borda interna */
+}
+
+.hero-btn {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2.4vw, 12px);
+  width: 100%;
+  /* Padding vertical define a altura de cada botão */
+  padding: clamp(9px, 2.6vw, 13px) clamp(11px, 2.8vw, 15px);
+  font-family: var(--font-sans);
+  font-size: clamp(7.5px, 2.1vw, 10.5px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--off-white);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: opacity 0.18s ease, background 0.18s ease;
+}
+
+/* Separador sutil entre botões */
+.hero-btn + .hero-btn {
+  border-top: 1px solid rgba(242, 243, 240, 0.07);
+}
+
+/* Botão principal: AGENDAR CONSULTA (verde oliva) */
+.hero-btn--primary {
+  background: var(--verde-oliva);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.hero-btn--primary:hover {
+  opacity: 0.87;
+}
+
+/* Botões secundários: escuros translúcidos */
+.hero-btn--dark {
+  background: rgba(22, 25, 14, 0.70);
+}
+
+.hero-btn--dark:hover {
+  background: rgba(32, 36, 20, 0.85);
+}
+
+/* Ícones SVG dentro dos botões */
+.btn-icon {
+  width: clamp(13px, 3.2vw, 17px);
+  height: clamp(13px, 3.2vw, 17px);
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* ============================================================
+   7. FAIXA INFERIOR — DIFERENCIAIS
+   ============================================================ */
+.diferenciais-bar {
+  flex-shrink: 0;
+  width: 100%;
+  background: var(--verde-escuro);
+  padding: clamp(12px, 3.5vw, 20px) clamp(14px, 4vw, 24px);
+}
+
+.diferenciais-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Cada bloco diferencial (ícone + texto) */
+.diferencial-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.8vw, 9px);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Divisor vertical entre os itens */
+.diferencial-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: clamp(26px, 6.5vw, 38px);
+  background: rgba(242, 243, 240, 0.14);
+  margin: 0 clamp(6px, 2vw, 12px);
+}
+
+/* Ícone do diferencial */
+.dif-icon {
+  flex-shrink: 0;
+  width: clamp(18px, 4.5vw, 26px);
+  height: clamp(18px, 4.5vw, 26px);
+  color: var(--bege-claro);
+  opacity: 0.70;
+}
+
+/* Texto do diferencial */
+.dif-text {
+  font-family: var(--font-sans);
+  font-size: clamp(6.5px, 1.7vw, 9px);
+  font-weight: 300;
+  line-height: 1.52;
+  color: var(--bege-claro);
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   8. DESKTOP (≥ 769px)
+   Mantém mesma identidade — expande proporcionalmente
+   ============================================================ */
+@media (min-width: 769px) {
+  /* Header */
+  .site-header {
+    padding: clamp(14px, 1.8vw, 22px) clamp(32px, 5vw, 70px);
+  }
+
+  .logo-img {
+    width: clamp(30px, 2.8vw, 42px);
+  }
+
+  .nav-link {
+    font-size: clamp(8px, 0.82vw, 11px);
+    letter-spacing: 0.09em;
+  }
+
+  .btn-agendar-header {
+    font-size: clamp(7px, 0.72vw, 9.5px);
+    padding: 7px 15px;
+  }
+
+  /* Hero */
+  .hero-section {
+    min-height: 0;
+  }
+
+  .hero-photo {
+    object-position: right center;
+  }
+
+  .hero-content {
+    width: 46%;
+    padding: clamp(100px, 11vw, 150px) clamp(16px, 2vw, 32px) clamp(28px, 3.5vw, 50px) clamp(70px, 8vw, 140px);
+    gap: clamp(16px, 2vw, 26px);
+  }
+
+  .prof-name {
+    font-size: clamp(46px, 5.2vw, 78px);
+  }
+
+  .hero-question {
+    font-size: clamp(32px, 3.6vw, 52px);
+  }
+
+  .hero-sub {
+    font-size: clamp(12px, 1.3vw, 17px);
+  }
+
+  .hero-btn {
+    font-size: clamp(8.5px, 0.88vw, 11.5px);
+    padding: clamp(11px, 1.2vw, 16px) clamp(13px, 1.5vw, 19px);
+    gap: clamp(10px, 1.1vw, 14px);
+  }
+
+  .btn-icon {
+    width: clamp(15px, 1.5vw, 19px);
+    height: clamp(15px, 1.5vw, 19px);
+  }
+
+  /* Faixa inferior */
+  .diferenciais-bar {
+    padding: clamp(16px, 1.8vw, 26px) clamp(48px, 7vw, 100px);
+  }
+
+  .dif-text {
+    font-size: clamp(8px, 0.82vw, 10.5px);
+  }
+
+  .dif-icon {
+    width: clamp(20px, 2vw, 28px);
+    height: clamp(20px, 2vw, 28px);
+  }
+
+  .pattern-footer::before {
+    background-size: 115% auto; /* Zoom do desktop */
+    opacity: 0.28; /* Opacidade do desktop */
+  }
+}
+
+/* ============================================================
+   9. TELA GRANDE (≥ 1280px)
+   ============================================================ */
+@media (min-width: 1280px) {
+  .hero-photo {
+    object-position: right center;
+  }
+
+  .hero-content {
+    width: 42%;
+    padding: 150px 40px 52px 140px;
+  }
+
+  .prof-name {
+    font-size: clamp(60px, 4.8vw, 90px);
+  }
+
+  .hero-question {
+    font-size: clamp(42px, 3.2vw, 62px);
+  }
+}
+
+/* ============================================================
+   10. PATTERN FOOTER
+   ============================================================ */
+.pattern-footer {
+  position: relative;
+  width: 100%;
+  height: clamp(100px, 15vh, 160px);
+  background-color: #2b2d20; /* Verde oliva da referência */
+  border-top: 1px solid rgba(242, 243, 240, 0.05);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.pattern-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/pattern.png') no-repeat center;
+  background-size: 280% auto; /* Zoom de mobile */
+  opacity: 0.18; /* Opacidade bem mais baixa e discreta no mobile */
+  pointer-events: none;
+}
+
+/* ============================================================
+   11. INTERACTIVE MODALS
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(18, 20, 12, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #1a1c12;
+  border: 1px solid rgba(131, 135, 95, 0.25);
+  border-radius: 18px;
+  padding: clamp(24px, 6vw, 36px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  position: relative;
+  transform: translateY(30px) scale(0.96);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.modal-overlay.active .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: clamp(16px, 4vw, 24px);
+  right: clamp(16px, 4vw, 24px);
+  font-size: clamp(20px, 5vw, 28px);
+  line-height: 1;
+  background: none;
+  border: none;
+  color: var(--bege-claro);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  outline: none;
+}
+
+.modal-close:hover {
+  opacity: 1;
+  color: var(--off-white);
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 400;
+  color: var(--off-white);
+  margin-bottom: clamp(16px, 4vw, 22px);
+  letter-spacing: -0.01em;
+}
+
+.modal-body-content {
+  font-family: var(--font-sans);
+  font-size: clamp(12.5px, 3.2vw, 14.5px);
+  line-height: 1.62;
+  color: var(--bege-claro);
+}
+
+.modal-body-content p {
+  margin-bottom: 14px;
+}
+
+.modal-body-content p:last-child {
+  margin-bottom: 0;
+}
+
+.modal-highlight {
+  color: var(--off-white);
+  font-weight: 500;
+  border-left: 2px solid var(--verde-oliva);
+  padding-left: 14px;
+  margin-top: 18px;
+}
+
+.modal-list-bullets {
+  margin-left: 18px;
+  margin-bottom: 16px;
+}
+
+.modal-list-bullets li {
+  margin-bottom: 10px;
+  position: relative;
+  list-style: none;
+  padding-left: 14px;
+}
+
+.modal-list-bullets li::before {
+  content: "•";
+  color: var(--verde-oliva);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+
