@@ -326,12 +326,13 @@ ul {
 }
 
 .hero-identity-logo {
-  width: clamp(48px, 11vw, 68px); /* Logo aumentado um pouco mais conforme solicitado */
+  width: clamp(80px, 17vw, 110px); /* Aumentado um pouco mais o tamanho do logo */
   height: auto;
-  margin-bottom: clamp(10px, 2.5vw, 16px);
+  margin-bottom: clamp(24px, 5vw, 36px); /* Aumentada a distância do texto */
   filter: brightness(0.75) sepia(0.15) saturate(0.8);
   opacity: 0.9;
   align-self: flex-start;
+  transform: translate(12px, -14px); /* Sobe um pouco a logo e desloca para a direita no mobile */
 }
 
 /* Nome: "Guilherme / Soares" — serifado grande */
@@ -548,8 +549,9 @@ ul {
   }
 
   .hero-identity-logo {
-    width: clamp(30px, 3.5vw, 40px); /* Logo ligeiramente menor no desktop para caber na tela */
-    margin-bottom: clamp(5px, 0.8vw, 10px);
+    width: clamp(60px, 6vw, 85px); /* Aumentado um pouco mais o tamanho no desktop */
+    margin-bottom: clamp(8px, 1.5vw, 16px); /* Reduzido no desktop para evitar corte de conteúdo */
+    transform: none; /* Sem deslocamento no desktop */
   }
 
   .prof-name {
@@ -589,10 +591,7 @@ ul {
     height: clamp(20px, 2vw, 28px);
   }
 
-  .pattern-footer::before {
-    background-size: 155% auto;
-    opacity: 0.20;
-  }
+  /* pattern-footer::before já usa vw — sem override necessário */
 }
 
 /* ============================================================
@@ -633,21 +632,33 @@ ul {
   border-top: none;
   flex-shrink: 0;
   overflow: hidden;
+  /* Máscara no container — fica horizontal e não distorce com a rotação do ::before */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
 }
 
 .pattern-footer::before {
   content: '';
   position: absolute;
-  inset: 0;
+  /*
+    inset em vw garante cobertura em QUALQUER resolução após rotate(-15deg).
+    Prova: os 4 cantos do parent ficam dentro do elemento após rotação inversa.
+    - left/right: -50vw → element width = 200vw (2× a tela)
+    - top/bottom: -15vw → element height ≈ 30vw (cobre os cantos diagonais)
+  */
+  inset: -15vw -50vw;
   background-image: url('assets/pattern.png');
-  background-repeat: repeat;
+  background-repeat: no-repeat;
   background-position: center;
-  background-size: clamp(650px, 160vw, 900px) auto; /* Mantém os monogramas grandes e horizontais */
-  opacity: 0.20; /* Ajustado para 0.20 para igualar a opacidade e suavidade do desktop */
+  /*
+    200vw de largura → uma única tile cobre o elemento inteiro.
+    Sem emendas, sem cortes, em qualquer tamanho de tela.
+  */
+  background-size: 200vw auto;
+  opacity: 0.20;
   z-index: 1;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
+  transform: rotate(-15deg); /* Pattern na diagonal */
 }
 
 /* Overlay de transição para suavizar o topo do pattern e evitar cortes retos */
