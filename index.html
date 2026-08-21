@@ -25,17 +25,6 @@
     =================================================== -->
     <header class="site-header" id="inicio">
 
-      <!-- Logo / Símbolo -->
-      <a href="#inicio" class="header-logo" aria-label="Dr. Guilhermy Freitas — Início">
-        <img src="assets/logo.png" alt="Logo GS" class="logo-img" />
-      </a>
-
-      <!-- Botão de agendamento no header -->
-      <a href="https://drguilhermyfreitas.agende.ai" target="_blank" rel="noopener noreferrer"
-        class="btn-agendar-header" id="btn-agendar-header" aria-label="Agendar consulta">
-        AGENDAR CONSULTA
-      </a>
-
       <!-- Botão hambúrguer (telas muito pequenas) -->
       <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false"
         aria-controls="main-nav">
@@ -65,8 +54,9 @@
 
         <!-- Identificação profissional -->
         <div class="hero-identity">
+          <img src="assets/logo.png" alt="Logo GS" class="hero-identity-logo" />
           <h1 class="prof-name">Guilhermy<br />Freitas</h1>
-          <p class="prof-title">MÉDICO | SAÚDE MENTAL</p>
+          <p class="prof-title">MÉDICO | CRM-PE 33.638</p>
           <div class="title-line" aria-hidden="true"></div>
         </div>
 
@@ -81,30 +71,7 @@
         <!-- Botões de ação empilhados -->
         <nav class="hero-buttons" aria-label="Ações rápidas">
 
-          <!-- Botão 1: Consulta Presencial (Destaque verde oliva) -->
-          <a href="https://wa.me/message/ZC3BZ7T3DDIGF1" target="_blank" rel="noopener noreferrer"
-            class="hero-btn hero-btn--primary" id="btn-agendar-presencial" aria-label="Agendar Consulta Presencial">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>CONSULTA PRESENCIAL</span>
-          </a>
-
-          <!-- Botão 2: Consulta On-line -->
-          <a href="https://drguilhermyfreitas.agende.ai" target="_blank" rel="noopener noreferrer"
-            class="hero-btn hero-btn--dark" id="btn-agendar-online" aria-label="Agendar Consulta On-line">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="17" x2="12" y2="21" />
-            </svg>
-            <span>CONSULTA ON-LINE</span>
-          </a>
-
-          <!-- Botão 3: SOBRE MIM (Gera Modal) -->
+          <!-- 1. SOBRE MIM (Gera Modal) -->
           <button class="hero-btn hero-btn--dark" id="btn-modal-sobre-trigger" aria-label="Sobre o médico">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -114,7 +81,7 @@
             <span>SOBRE MIM</span>
           </button>
 
-          <!-- Botão 4: TRATAMENTOS (Gera Modal) -->
+          <!-- 2. TRATAMENTOS (Gera Modal) -->
           <button class="hero-btn hero-btn--dark" id="btn-modal-tratamentos-trigger" aria-label="Tratamentos médicos">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -125,14 +92,27 @@
             <span>TRATAMENTOS</span>
           </button>
 
-          <!-- Botão 5: FALE COM A EQUIPE -->
+          <!-- 3. AGENDAR CONSULTA PRESENCIAL -->
           <a href="https://wa.me/message/ZC3BZ7T3DDIGF1" target="_blank" rel="noopener noreferrer"
-            class="hero-btn hero-btn--dark" id="btn-fale-equipe" aria-label="Fale com a equipe no WhatsApp">
+            class="hero-btn hero-btn--primary" id="btn-agendar-presencial" aria-label="Agendar Consulta Presencial">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
             </svg>
-            <span>FALE COM A EQUIPE</span>
+            <span>AGENDAR CONSULTA PRESENCIAL</span>
+          </a>
+
+          <!-- 4. AGENDAR CONSULTA ON-LINE -->
+          <a href="https://drguilhermyfreitas.agende.ai" target="_blank" rel="noopener noreferrer"
+            class="hero-btn hero-btn--dark" id="btn-agendar-online" aria-label="Agendar Consulta On-line">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+            <span>AGENDAR CONSULTA ON-LINE</span>
           </a>
 
         </nav>
@@ -140,7 +120,7 @@
 
     </main><!-- .hero-section -->
 
-    <!-- Footer vazio com o pattern da marca -->
+    <!-- Footer com o pattern da marca -->
     <div class="pattern-footer" aria-hidden="true"></div>
 
   </div><!-- .page-wrapper -->

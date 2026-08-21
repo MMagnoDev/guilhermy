@@ -274,7 +274,7 @@ ul {
 /* ---- OVERLAY GRADIENTE ---- */
 /*
   Referência: lado esquerdo muito escuro (para legibilidade dos textos),
-  lado direito mais aberto (mostra a fotografia), escurecimento no topo
+  lado direito mais aberto (mostra a fotografia), fusão suave com o pattern na base
 */
 .hero-overlay {
   position: absolute;
@@ -291,10 +291,12 @@ ul {
     ),
     linear-gradient(
       to bottom,
-      rgba(18, 20, 12, 0.50) 0%,
+      rgba(18, 20, 12, 0.45) 0%,
       rgba(18, 20, 12, 0.00) 18%,
-      rgba(34, 36, 26, 0.00) 65%,
-      rgba(34, 36, 26, 1.00) 100%
+      rgba(24, 26, 17, 0.00) 50%,
+      rgba(24, 26, 17, 0.45) 70%,
+      rgba(24, 26, 17, 0.85) 90%,
+      #181a11 100%
     );
 }
 
@@ -303,15 +305,15 @@ ul {
   z-index: 3;
   display: flex;
   flex-direction: column;
-  /* Espaço interno: topo afasta do header, lateral generosa, fundo próximo à faixa */
-  padding: clamp(68px, 17vw, 96px) clamp(18px, 5vw, 32px) clamp(45px, 10vw, 75px);
+  /* Espaço interno: topo afasta do header, lateral generosa, fundo moderado para levantar a coluna sem subir demais */
+  padding: clamp(68px, 17vw, 96px) clamp(18px, 5vw, 32px) clamp(85px, 18vw, 120px);
   gap: clamp(12px, 3.2vw, 20px);
   /* Limita a coluna de texto à esquerda, deixando a foto aparecer à direita */
   width: 58%;
   min-width: 200px;
   /* Estica verticalmente */
   align-self: stretch;
-  justify-content: flex-end;
+  justify-content: flex-end; /* Alinhamento na base com altura controlada pelo padding */
 }
 
 /* ============================================================
@@ -321,6 +323,15 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 0;
+}
+
+.hero-identity-logo {
+  width: clamp(48px, 11vw, 68px); /* Logo aumentado um pouco mais conforme solicitado */
+  height: auto;
+  margin-bottom: clamp(10px, 2.5vw, 16px);
+  filter: brightness(0.75) sepia(0.15) saturate(0.8);
+  opacity: 0.9;
+  align-self: flex-start;
 }
 
 /* Nome: "Guilherme / Soares" — serifado grande */
@@ -359,6 +370,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-top: clamp(6px, 1.5vw, 12px); /* Pequeno espaçamento adicional para afastar do nome */
 }
 
 /* "Como posso te ajudar hoje?" — serifado grande leve */
@@ -531,7 +543,7 @@ ul {
 
   .hero-content {
     width: 46%;
-    padding: clamp(100px, 11vw, 150px) clamp(16px, 2vw, 32px) clamp(28px, 3.5vw, 50px) clamp(70px, 8vw, 140px);
+    padding: clamp(100px, 11vw, 150px) clamp(16px, 2vw, 32px) clamp(75px, 8vw, 110px) clamp(70px, 8vw, 140px);
     gap: clamp(16px, 2vw, 26px);
   }
 
@@ -573,8 +585,8 @@ ul {
   }
 
   .pattern-footer::before {
-    background-size: 100% auto; /* Zoom do desktop ligeiramente reduzido */
-    opacity: 0.28; /* Opacidade do desktop */
+    background-size: 155% auto;
+    opacity: 0.20;
   }
 }
 
@@ -588,7 +600,7 @@ ul {
 
   .hero-content {
     width: 42%;
-    padding: 150px 40px 52px 140px;
+    padding: 150px 40px 95px 140px;
   }
 
   .prof-name {
@@ -606,9 +618,14 @@ ul {
 .pattern-footer {
   position: relative;
   width: 100%;
-  height: clamp(80px, 11vh, 125px);
-  background-color: #2b2d20; /* Verde oliva da referência */
-  border-top: 1px solid rgba(242, 243, 240, 0.05);
+  height: clamp(85px, 12vh, 130px);
+  background: linear-gradient(
+    to bottom,
+    #181a11 0%,
+    #202218 35%,
+    #2b2d20 100%
+  );
+  border-top: none;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -617,9 +634,27 @@ ul {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('assets/pattern.png') no-repeat center;
-  background-size: 200% auto;
-  opacity: 0.18; /* Opacidade bem mais baixa e discreta no mobile */
+  background-image: url('assets/pattern.png');
+  background-repeat: repeat;
+  background-position: center;
+  background-size: clamp(650px, 160vw, 900px) auto; /* Mantém os monogramas grandes e horizontais */
+  opacity: 0.18;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
+}
+
+/* Overlay de transição para suavizar o topo do pattern e evitar cortes retos */
+.pattern-footer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(40px, 6vh, 60px); /* Altura maior para uma transição longa e suave */
+  background: linear-gradient(to bottom, #181a11 0%, rgba(24, 26, 17, 0.7) 45%, transparent 100%);
+  z-index: 2;
   pointer-events: none;
 }
 
