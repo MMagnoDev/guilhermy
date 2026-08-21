@@ -591,7 +591,7 @@ ul {
     height: clamp(20px, 2vw, 28px);
   }
 
-  /* pattern-footer::before já usa vw — sem override necessário */
+  /* pattern-inner::before já é responsivo no base */
 }
 
 /* ============================================================
@@ -670,29 +670,29 @@ ul {
   border-top: none;
   flex-shrink: 0;
   overflow: hidden;
-  /* Máscara no container — fica horizontal e não distorce com a rotação do ::before */
+}
+
+.pattern-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Máscara aplicada apenas ao inner para manter o gradiente de fade horizontal e sem distorcer as cores de fundo */
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.85) 60%, #000 100%);
 }
 
-.pattern-footer::before {
+.pattern-inner::before {
   content: '';
   position: absolute;
-  /*
-    inset em vw garante cobertura em QUALQUER resolução após rotate(-15deg).
-    Prova: os 4 cantos do parent ficam dentro do elemento após rotação inversa.
-    - left/right: -50vw → element width = 200vw (2× a tela)
-    - top/bottom: -15vw → element height ≈ 30vw (cobre os cantos diagonais)
-  */
-  inset: -15vw -50vw;
+  /* Dimensões que cobrem toda rotação diagonal sem deixar frestas nas pontas */
+  width: 200%;
+  height: 800px;
+  left: -50%;
+  top: -350px;
   background-image: url('assets/pattern.png');
-  background-repeat: no-repeat;
+  background-repeat: repeat;
   background-position: center;
-  /*
-    200vw de largura → uma única tile cobre o elemento inteiro.
-    Sem emendas, sem cortes, em qualquer tamanho de tela.
-  */
-  background-size: 200vw auto;
+  background-size: clamp(650px, 80vw, 900px) auto; /* Mantém os monogramas grandes e horizontais */
   opacity: 0.20;
   z-index: 1;
   pointer-events: none;
